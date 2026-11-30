@@ -441,8 +441,7 @@ function utc(s){var a=s.split("-");return Date.UTC(+a[0],+a[1]-1,+a[2])}
 function nights(a,b){return Math.round((utc(b)-utc(a))/864e5)}
 function addDay(s,n){var d=new Date(utc(s)+n*864e5);return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())}
 function isId(s){return typeof s==="string"&&/^[0-9a-f]{32}$/.test(s)}
-function isPh(s){return isId(s)||(typeof s==="string"&&s.length<4000000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s))}
-function src(p){return isId(p)?"/_blob/"+p:p}
+function isPh(s){return isId(s)||((typeof s==="string")&&(s.indexOf("fotos/")==0)||(typeof s==="string"&&s.length<4000000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s))}function src(p){return isId(p)?"/_blob/"+p:p}
 var PCATS=[["portada","Portada"],["dormitorios","Dormitorios"],["cocina","Cocina comedor"],["bano","Baño"],["exterior","Patio, parrilla y terraza"],["otras","Otras"]];
 function cleanPh(v){
   var o={};PCATS.forEach(function(c){o[c[0]]=[]});
